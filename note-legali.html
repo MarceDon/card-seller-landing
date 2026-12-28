@@ -8,12 +8,13 @@
 <meta name="theme-color" content="#16181d">
 <link rel="icon" href="img/icona.png">
 <link rel="preload" href="fonts/hanken-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="alternate" hreflang="en" href="legal-notice.html">
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
 <header class="wrap top">
   <a class="logo" href="./"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
-  <a href="./#chi-siamo">Chi siamo</a>
+  <a href="legal-notice.html" lang="en" hreflang="en">English</a>
 </header>
 
 <main class="wrap testo">
@@ -27,7 +28,7 @@
     <details>
       <summary>Testo completo<svg class="i" aria-hidden="true"><use href="icone.svg#freccia"/></svg></summary>
     <h3>Che cos'è Card Seller</h3>
-    <p>Card Seller è un'app di SecondiglianoWare che aiuta a catalogare carte collezionabili e a preparare le inserzioni sugli store scelti dall'utente. Usandola accetti questi termini.</p>
+    <p>Card Seller è un'app di SecondiglianoWare che aiuta a catalogare carte collezionabili e a preparare le inserzioni sugli store scelti dall'utente. Per usarla devi accettare questi termini.</p>
     <h3>Non vendiamo e non gestiamo pagamenti</h3>
     <p>Non compriamo e non vendiamo carte, non incassiamo denaro, non gestiamo spedizioni, resi o rimborsi e non facciamo da intermediari. Il contratto di vendita è tra te e chi compra, sul sito dello store e secondo le sue regole.</p>
     <h3>I tuoi account sugli store</h3>
@@ -42,7 +43,9 @@
     <h3>Disponibilità e responsabilità</h3>
     <p>L'app è in sviluppo e viene fornita così com'è. Gli store e i cataloghi possono cambiare o smettere di funzionare senza preavviso. Nei limiti previsti dalla legge non rispondiamo di mancate vendite, errori di prezzo, inserzioni rimosse o perdita di dati. Restano validi i diritti che la legge riconosce ai consumatori e le responsabilità che non si possono escludere.</p>
     <h3>Modifiche</h3>
-    <p>Possiamo aggiornare questi termini. La data in cima alla pagina indica l'ultima versione.</p>
+    <p>Possiamo aggiornare questi termini. La data in cima alla pagina indica l'ultima versione. Se cambiano in modo importante, l'app ti chiede di accettarli di nuovo.</p>
+    <h3>Lingua</h3>
+    <p>Questi testi sono disponibili anche <a href="legal-notice.html" hreflang="en">in inglese</a>. In caso di differenze vale la versione italiana.</p>
     </details>
   </section>
 
@@ -105,5 +108,9 @@
 <footer>
   <div class="wrap"><a href="./">Card Seller</a><a href="./#chi-siamo">Chi siamo</a><p>© 2026 SecondiglianoWare</p></div>
 </footer>
+<script>
+// Chi arriva dall'app trova già aperto il testo del documento scelto.
+if (location.hash) document.querySelector(location.hash + ' details')?.setAttribute('open', '');
+</script>
 </body>
 </html>

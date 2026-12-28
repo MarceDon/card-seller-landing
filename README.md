@@ -20,6 +20,7 @@ Sito di presentazione e note legali di Card Seller, app Android in sviluppo per 
 | --- | --- |
 | `index.html` | Presentazione, con il video |
 | `note-legali.html` | Termini, privacy e copyright. L'app apre `#termini`, `#privacy` e `#copyright`: non cambiare questi nomi |
+| `legal-notice.html` | Le stesse note in inglese. L'app apre `#terms`, `#privacy` e `#copyright` |
 | `stile.css` | Colori e carattere, uguali al tema scuro dell'app |
 | `icone.svg` | Icone Ionicons, le stesse dell'app |
 | `video/` | Video, immagine di anteprima e GIF per i README |
