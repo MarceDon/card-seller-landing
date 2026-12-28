@@ -4,10 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Card Seller: fotografa le carte e mettile in vendita</title>
-<meta name="description" content="App Android per chi vende carte collezionabili: riconosce la carta dalla foto, propone un prezzo e prepara l'inserzione. In sviluppo.">
+<meta name="description" content="App Android che riconosce le tue carte da una foto e le porta sugli store. In sviluppo.">
 <meta name="theme-color" content="#16181d">
 <link rel="icon" href="img/icona.png">
 <link rel="preload" href="fonts/hanken-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Card Seller">
+<meta property="og:description" content="Una foto e la carta è in vendita.">
+<meta property="og:image" content="https://marcedon.github.io/card-seller-landing/video/anteprima.jpg">
 <link rel="stylesheet" href="stile.css">
 </head>
 <body>
@@ -19,52 +22,61 @@
 <main>
   <section class="wrap hero">
     <div>
-      <h1>Fotografa le carte e mettile in vendita</h1>
-      <p>Card Seller riconosce la carta dalla foto, propone un prezzo e prepara l'inserzione per gli store che scegli.</p>
-      <span class="stato">In sviluppo per Android</span>
+      <h1>Una foto e la carta è in vendita</h1>
+      <p>Dal tuo album agli store, con una sola app.</p>
+      <span class="stato"><svg class="i" aria-hidden="true"><use href="icone.svg#telefono"/></svg>Presto su Android</span>
     </div>
-    <div class="telefoni">
-      <img src="img/album.webp" width="768" height="1600" alt="Schermata con le carte da vendere e il loro valore totale">
-      <img src="img/carta.webp" width="768" height="1600" alt="Scheda di una carta con prezzo, versione e condizione">
+    <div class="video">
+      <video id="demo" src="video/card-seller.mp4" poster="video/anteprima.webp" width="1080" height="1080" muted loop playsinline aria-label="Una carta viene fotografata, salvata nell'album e messa in vendita su CardTrader e Cardmarket"></video>
+      <button id="pausa" type="button" aria-label="Avvia il video" hidden><svg class="i" aria-hidden="true"><use href="icone.svg#play"/></svg></button>
     </div>
   </section>
 
-  <section class="passi">
+  <section class="ponte">
     <div class="wrap">
-      <h2>Dalla carta all'inserzione</h2>
-      <ol>
-        <li><h3>Scatta</h3><p>Inquadra la carta: il telefono legge numero e nome e trova l'edizione giusta. Se ha dubbi, scegli tu.</p></li>
-        <li><h3>Controlla il prezzo</h3><p>Parti dalla media delle vendite o dalla concorrenza, con le tue regole, oppure scrivilo a mano.</p></li>
-        <li><h3>Pubblica</h3><p>Su CardTrader pubblica l'app, anche più carte insieme. Su Cardmarket compila il modulo e confermi tu.</p></li>
-      </ol>
+      <h2>Il ponte tra te e gli store</h2>
+      <div class="schema">
+        <div class="nodo"><svg class="i" aria-hidden="true"><use href="icone.svg#persona"/></svg><h3>Tu</h3><p>Scatti e decidi</p></div>
+        <div class="filo" aria-hidden="true"></div>
+        <div class="nodo centro"><img src="img/icona.png" alt="" width="72" height="72"><h3>Card Seller</h3>
+          <ul><li><svg class="i" aria-hidden="true"><use href="icone.svg#leggi"/></svg>Riconosce</li><li><svg class="i" aria-hidden="true"><use href="icone.svg#prezzo"/></svg>Calcola il prezzo</li><li><svg class="i" aria-hidden="true"><use href="icone.svg#testo"/></svg>Prepara l'inserzione</li></ul></div>
+        <div class="filo" aria-hidden="true"></div>
+        <div class="uscite">
+          <div class="nodo riga"><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg><div><h3>CardTrader</h3><p>Pubblica l'app</p></div></div>
+          <div class="nodo riga"><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg><div><h3>Cardmarket</h3><p>Confermi tu</p></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap dettagli">
-    <h2>Pensata per chi vende tante carte</h2>
-    <dl>
-      <div><dt>Un album di quello che hai</dt><dd>Carte da vendere, in vendita e vendute, con il valore totale sempre in vista.</dd></div>
-      <div><dt>Vendite sotto controllo</dt><dd>Quando apri l'app, le vendite fatte su CardTrader vengono segnate da sole. Se la carta è anche su un altro store, ti ricorda di toglierla.</dd></div>
-      <div><dt>I dati restano tuoi</dt><dd>Nessun account da creare. Le carte stanno sul telefono e nel tuo backup di Google, e puoi salvare tutto in un file, foto comprese.</dd></div>
-      <div><dt>Si parte dai Pokémon</dt><dd>Altri giochi e altri store sono in programma.</dd></div>
-    </dl>
+  <section class="wrap funzioni">
+    <h2>Che cosa fa</h2>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#leggi"/></svg><h3>Riconosce la carta</h3><p>Nome, numero ed edizione.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#grafico"/></svg><h3>Propone il prezzo</h3><p>Media o concorrenza.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#copie"/></svg><h3>Vende in gruppo</h3><p>Più carte insieme su CardTrader.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#avviso"/></svg><h3>Segue le vendite</h3><p>Ti dice cosa togliere e da dove.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#lucchetto"/></svg><h3>Senza account</h3><p>I dati restano sul telefono.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#backup"/></svg><h3>Backup incluso</h3><p>Su Google o in un file.</p></li>
+    </ul>
   </section>
 
   <section class="wrap">
     <div class="avviso">
-      <h2>Uno strumento indipendente</h2>
-      <p>Card Seller non vende carte e non gestisce pagamenti o spedizioni: ogni vendita avviene tra te e chi compra, sul sito dello store. Non è affiliata, sponsorizzata o approvata da Cardmarket, CardTrader, The Pokémon Company o altri titolari di marchi.</p>
-      <p><a href="note-legali.html">Leggi termini, privacy e copyright</a></p>
+      <h2>App indipendente</h2>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#carta"/></svg>Non gestisce pagamenti</li>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg>Non vende carte</li>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#scollega"/></svg>Non è affiliata a store o marchi</li>
+      </ul>
+      <a href="note-legali.html">Leggi le note legali</a>
     </div>
   </section>
 
   <section class="wrap chi" id="chi-siamo">
-    <div>
-      <h2>Chi siamo</h2>
-      <p>Card Seller è sviluppata da SecondiglianoWare.</p>
-      <p>Per domande e segnalazioni: TBD@gmail.com</p>
-    </div>
+    <h2>Chi siamo</h2>
     <img src="img/secondiglianoware.webp" width="1400" height="267" alt="SecondiglianoWare. Built in the Neighborhood. Deployed in the Cloud.">
+    <p><svg class="i" aria-hidden="true"><use href="icone.svg#posta"/></svg>TBD@gmail.com</p>
   </section>
 </main>
 
@@ -73,8 +85,23 @@
     <a href="note-legali.html#termini">Termini e condizioni</a>
     <a href="note-legali.html#privacy">Privacy</a>
     <a href="note-legali.html#copyright">Copyright e marchi</a>
-    <p>© 2026 SecondiglianoWare. Le carte nelle schermate sono inventate.</p>
+    <p>© 2026 SecondiglianoWare. Le carte mostrate sono inventate.</p>
   </div>
 </footer>
+
+<script>
+  // Il video parte da solo, tranne per chi ha chiesto meno animazioni.
+  const video = document.getElementById('demo'), button = document.getElementById('pausa');
+  const update = () => {
+    button.querySelector('use').setAttribute('href', 'icone.svg#' + (video.paused ? 'play' : 'pausa'));
+    button.setAttribute('aria-label', video.paused ? 'Avvia il video' : 'Ferma il video');
+  };
+  const play = () => video.play().catch(() => {});
+  button.hidden = false;
+  button.addEventListener('click', () => video.paused ? play() : video.pause());
+  video.addEventListener('play', update);
+  video.addEventListener('pause', update);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+</script>
 </body>
 </html>

@@ -21,30 +21,50 @@ img { display: block; max-width: 100%; height: auto; }
 .logo img { width: 40px; border-radius: 10px; }
 .top > a:last-child { padding-block: 10px; }
 
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding-block: 48px 104px; }
-.hero p { max-width: 34ch; margin-top: 24px; font-size: 1.25rem; color: var(--dim); }
-.hero .stato { display: inline-block; margin-top: 32px; padding: 12px 20px; border-radius: 999px; background: var(--panel); color: var(--on-panel); font-size: 1rem; font-weight: 600; }
-.telefoni { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.telefoni img { border-radius: 28px; background: var(--soft); padding: 6px; }
-.telefoni img:last-child { margin-top: 56px; }
+.i { flex: none; width: 1.5em; height: 1.5em; fill: currentColor; }
 
-.passi { background: var(--soft); padding-block: 88px; }
-.passi ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 0; margin-top: 48px; list-style: none; }
-.passi h3 { margin-bottom: 8px; }
-.passi p { color: #b4b9c4; }
+.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; padding-block: 32px 96px; }
+.hero p { margin-top: 20px; font-size: 1.375rem; color: var(--dim); }
+.stato { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 12px 22px 12px 18px; border-radius: 999px; background: var(--panel); color: var(--on-panel); font-weight: 600; }
+.video { position: relative; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 32px; background: var(--soft); }
+.video button { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--bg); color: var(--text); font-size: 13px; cursor: pointer; }
+.video button[hidden] { display: none; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.video button:focus-visible { border-radius: 50%; }
 
-.dettagli { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; padding-block: 104px; }
-.dettagli dl { display: grid; gap: 32px; }
-.dettagli dt { font-weight: 600; font-size: 1.25rem; }
-.dettagli dd { margin: 4px 0 0; color: var(--dim); max-width: 60ch; }
+.ponte { background: var(--soft); padding-block: 88px; }
+.ponte h2 { text-align: center; }
+.schema { display: grid; grid-template-columns: 1fr 72px 1.5fr 72px 1.3fr; align-items: center; margin-top: 56px; }
+.nodo { padding: 28px 24px; border-radius: 20px; background: var(--bg); text-align: center; }
+.nodo > .i { width: 48px; height: 48px; margin-inline: auto; display: block; margin-bottom: 12px; color: var(--accent); }
+.nodo p { color: var(--dim); }
+.centro { padding-block: 36px; background: var(--panel); color: var(--on-panel); }
+.centro img { margin: 0 auto 12px; border-radius: 18px; }
+.centro h3 { font-size: 1.5rem; }
+.centro ul { display: inline-grid; gap: 10px; margin-top: 16px; padding: 0; list-style: none; text-align: left; }
+.centro li { display: flex; align-items: center; gap: 12px; }
+.uscite { display: grid; gap: 20px; }
+.riga { display: flex; align-items: center; gap: 18px; text-align: left; }
+.riga > .i { width: 36px; height: 36px; margin: 0; }
+/* La carta che passa da te allo store. */
+.filo { position: relative; height: 3px; background: var(--accent); }
+.filo::after { content: ""; position: absolute; top: -13px; left: 0; width: 20px; height: 28px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 0 4px var(--soft); animation: passa 2.4s ease-in-out infinite; }
+@keyframes passa { from { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } to { left: calc(100% - 20px); opacity: 0; } }
+
+.funzioni { padding-block: 96px; }
+.funzioni ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; margin-top: 48px; padding: 0; list-style: none; }
+.funzioni .i { width: 40px; height: 40px; margin-bottom: 14px; color: var(--accent); }
+.funzioni p { color: var(--dim); }
 
 .avviso { padding: 48px; border-radius: 20px; background: var(--panel); color: var(--on-panel); }
-.avviso p { margin-top: 16px; max-width: 68ch; }
-.avviso a { color: inherit; }
+.avviso ul { display: flex; flex-wrap: wrap; gap: 16px 40px; margin: 28px 0; padding: 0; list-style: none; font-weight: 600; }
+.avviso li { display: flex; align-items: center; gap: 12px; }
+.avviso a { display: inline-block; padding-block: 8px; color: inherit; }
 
-.chi { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; padding-block: 104px; }
-.chi p { margin-top: 16px; color: var(--dim); }
-.chi img { width: 100%; }
+.chi { display: grid; justify-items: center; gap: 32px; padding-block: 96px; text-align: center; }
+.chi img { width: min(520px, 100%); }
+.chi p { display: flex; align-items: center; gap: 12px; color: var(--dim); }
 
 footer { padding-block: 32px 48px; color: var(--dim); font-size: 1rem; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 4px 28px; }
@@ -61,14 +81,28 @@ footer p { flex-basis: 100%; margin-top: 12px; }
 .testo ul { padding-left: 22px; }
 .testo li + li { margin-top: 8px; }
 
+.punti { display: grid; gap: 14px; padding: 0 !important; margin-top: 24px !important; list-style: none; }
+.punti li { display: flex; gap: 14px; margin: 0 !important; }
+.punti .i { color: var(--accent); }
+details { margin-top: 24px; }
+summary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 24px; background: var(--soft); font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary .i { width: 1.1em; height: 1.1em; }
+details[open] summary .i { transform: rotate(180deg); }
+
 @media (max-width: 820px) {
-  .hero, .dettagli, .chi, .passi ol { grid-template-columns: 1fr; }
-  .hero { padding-block: 24px 72px; gap: 40px; }
-  .telefoni { gap: 12px; }
-  .telefoni img { border-radius: 20px; padding: 4px; }
-  .telefoni img:last-child { margin-top: 32px; }
-  .passi, .dettagli, .chi { padding-block: 72px; }
-  .dettagli, .chi, .passi ol { gap: 32px; }
-  .avviso { padding: 28px 24px; }
+  .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 16px 64px; }
+  .hero p { margin-top: 14px; font-size: 1.25rem; }
+  .stato { margin-top: 24px; }
+  .video video { border-radius: 24px; }
+  .ponte, .funzioni, .chi { padding-block: 64px; }
+  .schema { grid-template-columns: 1fr; justify-items: stretch; margin-top: 36px; }
+  .filo { justify-self: center; width: 3px; height: 56px; }
+  .filo::after { left: -8.5px; animation-name: scende; }
+  .funzioni ul { grid-template-columns: 1fr 1fr; gap: 36px 24px; margin-top: 36px; }
+  .funzioni h3 { font-size: 1.125rem; }
+  .funzioni p { font-size: 1rem; }
+  .avviso { padding: 32px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes scende { from { top: 0; opacity: 0; } 20%, 80% { opacity: 1; } to { top: calc(100% - 28px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .filo::after { display: none; } }
