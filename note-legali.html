@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-game="pokemon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,11 +10,22 @@
 <link rel="preload" href="fonts/hanken-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="legal-notice.html">
 <link rel="stylesheet" href="stile.css">
+<script src="sito.js"></script>
 </head>
 <body>
 <header class="wrap top">
   <a class="logo" href="./"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
-  <a href="legal-notice.html" lang="en" hreflang="en">English</a>
+  <div class="scelte">
+    <div class="scelta tema" role="group" aria-label="Tema">
+      <button type="button" data-tema="light" aria-label="Chiaro" title="Chiaro" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#sole"/><use class="piena" href="icone.svg#sole-pieno"/></svg></button>
+      <button type="button" data-tema="dark" aria-label="Scuro" title="Scuro" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#luna"/><use class="piena" href="icone.svg#luna-piena"/></svg></button>
+      <button type="button" data-tema="system" aria-label="Come il telefono" title="Come il telefono" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#telefono"/><use class="piena" href="icone.svg#telefono-pieno"/></svg></button>
+    </div>
+    <nav class="scelta lingua" aria-label="Lingua">
+      <a href="note-legali.html" lang="it" hreflang="it" title="Italiano" aria-current="page"><img src="img/bandiera-it.png" alt="Italiano" width="27" height="18"></a>
+      <a href="legal-notice.html" lang="en" hreflang="en" title="English"><img src="img/bandiera-en.png" alt="English" width="27" height="18"></a>
+    </nav>
+  </div>
 </header>
 
 <main class="wrap testo">
@@ -80,7 +91,7 @@
     <h3>Minori</h3>
     <p>L'app è pensata per chi può vendere sugli store, che di norma chiedono la maggiore età.</p>
     <h3>Questo sito</h3>
-    <p>Il sito non usa cookie, statistiche o moduli. È ospitato su GitHub Pages, che può registrare l'indirizzo IP dei visitatori per motivi di sicurezza.</p>
+    <p>Il sito non usa cookie, statistiche o moduli. Il tema che scegli resta memorizzato solo nel tuo browser. È ospitato su GitHub Pages, che può registrare l'indirizzo IP dei visitatori per motivi di sicurezza.</p>
     <h3>Contatti</h3>
     <p>Il riferimento per la privacy è SecondiglianoWare. Puoi scriverci a <a href="mailto:secondiglianoware@proton.me">secondiglianoware@proton.me</a>.</p>
     </details>
@@ -109,9 +120,5 @@
 <footer>
   <div class="wrap"><a href="./">Card Seller</a><a href="./#chi-siamo">Chi siamo</a><p>© 2026 SecondiglianoWare</p></div>
 </footer>
-<script>
-// Chi arriva dall'app trova già aperto il testo del documento scelto.
-if (location.hash) document.querySelector(location.hash + ' details')?.setAttribute('open', '');
-</script>
 </body>
 </html>

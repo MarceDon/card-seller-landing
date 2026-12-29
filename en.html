@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-game="pokemon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Seller: snap your cards and put them on sale</title>
+<meta name="description" content="Android and iPhone app that recognises your cards from a photo and takes them to the marketplaces. In development.">
+<meta name="theme-color" content="#16181d">
+<link rel="icon" href="img/icona.png">
+<link rel="preload" href="fonts/hanken-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="Card Seller">
+<meta property="og:description" content="One photo and your card is on sale.">
+<meta property="og:image" content="https://marcedon.github.io/card-seller-landing/video/anteprima-en.jpg">
+<link rel="alternate" hreflang="it" href="./">
+<link rel="stylesheet" href="stile.css">
+<script src="sito.js"></script>
+</head>
+<body>
+<header class="wrap top">
+  <a class="logo" href="en.html"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
+  <a class="legale" href="legal-notice.html">Legal notice</a>
+  <div class="scelte">
+    <div class="scelta tema" role="group" aria-label="Theme">
+      <button type="button" data-tema="light" aria-label="Light" title="Light" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#sole"/><use class="piena" href="icone.svg#sole-pieno"/></svg></button>
+      <button type="button" data-tema="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#luna"/><use class="piena" href="icone.svg#luna-piena"/></svg></button>
+      <button type="button" data-tema="system" aria-label="Same as device" title="Same as device" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#telefono"/><use class="piena" href="icone.svg#telefono-pieno"/></svg></button>
+    </div>
+    <nav class="scelta lingua" aria-label="Language">
+      <a href="./" lang="it" hreflang="it" title="Italiano"><img src="img/bandiera-it.png" alt="Italiano" width="27" height="18"></a>
+      <a href="en.html" lang="en" hreflang="en" title="English" aria-current="page"><img src="img/bandiera-en.png" alt="English" width="27" height="18"></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>One photo and your card is on sale</h1>
+      <p>From your binder to the marketplaces, with a single app.</p>
+      <!-- All'uscita: sostituire ogni voce con il pulsante ufficiale di Google Play e App Store. -->
+      <ul class="uscita">
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#telefono"/></svg>Soon on Android</li>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#telefono"/></svg>Soon on iPhone</li>
+      </ul>
+    </div>
+    <div class="video">
+      <video id="demo" src="video/card-seller-en.mp4" poster="video/anteprima-en.webp" width="1080" height="1080" muted loop playsinline aria-label="A card is photographed, saved to the album and put on sale on CardTrader and Cardmarket"></video>
+      <button id="pausa" type="button" aria-label="Play the video" data-avvia="Play the video" data-ferma="Pause the video" hidden><svg class="i" aria-hidden="true"><use href="icone.svg#play"/></svg></button>
+    </div>
+  </section>
+
+  <section class="ponte">
+    <div class="wrap">
+      <h2>The bridge between you and the marketplaces</h2>
+      <div class="schema">
+        <div class="nodo"><svg class="i" aria-hidden="true"><use href="icone.svg#persona"/></svg><h3>You</h3><p>Snap and decide</p></div>
+        <div class="filo" aria-hidden="true"></div>
+        <div class="nodo centro"><img src="img/icona.png" alt="" width="72" height="72"><h3>Card Seller</h3>
+          <ul><li><svg class="i" aria-hidden="true"><use href="icone.svg#leggi"/></svg>Recognises the card</li><li><svg class="i" aria-hidden="true"><use href="icone.svg#prezzo"/></svg>Works out the price</li><li><svg class="i" aria-hidden="true"><use href="icone.svg#testo"/></svg>Prepares the listing</li></ul></div>
+        <div class="filo" aria-hidden="true"></div>
+        <div class="uscite">
+          <div class="nodo riga"><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg><div><h3>CardTrader</h3><p>The app publishes</p></div></div>
+          <div class="nodo riga"><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg><div><h3>Cardmarket</h3><p>You confirm</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap giochi">
+    <h2>Planned games</h2>
+    <p class="dim">Tap one: the site takes on its colour, just like the app.</p>
+    <ul>
+      <li><button type="button" data-game="pokemon" aria-pressed="true">Pokémon</button></li>
+      <li><button type="button" data-game="magic" aria-pressed="false">Magic</button></li>
+      <li><button type="button" data-game="yugioh" aria-pressed="false">Yu-Gi-Oh!</button></li>
+      <li><button type="button" data-game="onepiece" aria-pressed="false">One Piece</button></li>
+      <li><button type="button" data-game="riftbound" aria-pressed="false">Riftbound</button></li>
+    </ul>
+  </section>
+
+  <section class="wrap funzioni">
+    <h2>What it does</h2>
+    <ul>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#leggi"/></svg><h3>Recognises the card</h3><p>Name, number and edition.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#grafico"/></svg><h3>Suggests the price</h3><p>Average or competition.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#copie"/></svg><h3>Sells in bulk</h3><p>Several cards at once on CardTrader.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#avviso"/></svg><h3>Tracks your sales</h3><p>Tells you what to remove, and where.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#lucchetto"/></svg><h3>No account</h3><p>Your data stays on your phone.</p></li>
+      <li><svg class="i" aria-hidden="true"><use href="icone.svg#backup"/></svg><h3>Backup included</h3><p>To Google or to a file.</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="avviso">
+      <h2>Independent app</h2>
+      <ul>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#carta"/></svg>Does not handle payments</li>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#store"/></svg>Does not sell cards</li>
+        <li><svg class="i" aria-hidden="true"><use href="icone.svg#scollega"/></svg>Not affiliated with marketplaces or brands</li>
+      </ul>
+      <a href="legal-notice.html">Read the legal notice</a>
+    </div>
+  </section>
+
+  <section class="wrap chi" id="about">
+    <h2>About us</h2>
+    <img src="img/secondiglianoware.webp" width="1400" height="267" alt="SecondiglianoWare. Built in the Neighborhood. Deployed in the Cloud.">
+    <p><svg class="i" aria-hidden="true"><use href="icone.svg#posta"/></svg><a href="mailto:secondiglianoware@proton.me">secondiglianoware@proton.me</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="legal-notice.html#terms">Terms and Conditions</a>
+    <a href="legal-notice.html#privacy">Privacy</a>
+    <a href="legal-notice.html#copyright">Copyright and trademarks</a>
+    <p>© 2026 SecondiglianoWare. The cards shown are invented.</p>
+  </div>
+</footer>
+
+</body>
+</html>

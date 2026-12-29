@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-game="pokemon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,12 +11,25 @@
 <meta property="og:title" content="Card Seller">
 <meta property="og:description" content="Una foto e la carta è in vendita.">
 <meta property="og:image" content="https://marcedon.github.io/card-seller-landing/video/anteprima.jpg">
+<link rel="alternate" hreflang="en" href="en.html">
 <link rel="stylesheet" href="stile.css">
+<script src="sito.js"></script>
 </head>
 <body>
 <header class="wrap top">
   <a class="logo" href="./"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
-  <a href="note-legali.html">Note legali</a>
+  <a class="legale" href="note-legali.html">Note legali</a>
+  <div class="scelte">
+    <div class="scelta tema" role="group" aria-label="Tema">
+      <button type="button" data-tema="light" aria-label="Chiaro" title="Chiaro" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#sole"/><use class="piena" href="icone.svg#sole-pieno"/></svg></button>
+      <button type="button" data-tema="dark" aria-label="Scuro" title="Scuro" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#luna"/><use class="piena" href="icone.svg#luna-piena"/></svg></button>
+      <button type="button" data-tema="system" aria-label="Come il telefono" title="Come il telefono" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#telefono"/><use class="piena" href="icone.svg#telefono-pieno"/></svg></button>
+    </div>
+    <nav class="scelta lingua" aria-label="Lingua">
+      <a href="./" lang="it" hreflang="it" title="Italiano" aria-current="page"><img src="img/bandiera-it.png" alt="Italiano" width="27" height="18"></a>
+      <a href="en.html" lang="en" hreflang="en" title="English"><img src="img/bandiera-en.png" alt="English" width="27" height="18"></a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -32,7 +45,7 @@
     </div>
     <div class="video">
       <video id="demo" src="video/card-seller.mp4" poster="video/anteprima.webp" width="1080" height="1080" muted loop playsinline aria-label="Una carta viene fotografata, salvata nell'album e messa in vendita su CardTrader e Cardmarket"></video>
-      <button id="pausa" type="button" aria-label="Avvia il video" hidden><svg class="i" aria-hidden="true"><use href="icone.svg#play"/></svg></button>
+      <button id="pausa" type="button" aria-label="Avvia il video" data-avvia="Avvia il video" data-ferma="Ferma il video" hidden><svg class="i" aria-hidden="true"><use href="icone.svg#play"/></svg></button>
     </div>
   </section>
 
@@ -55,12 +68,13 @@
 
   <section class="wrap giochi">
     <h2>I giochi previsti</h2>
+    <p class="dim">Toccane uno: il sito prende il suo colore, come l'app.</p>
     <ul>
-      <li class="pokemon">Pokémon</li>
-      <li class="magic">Magic</li>
-      <li class="yugioh">Yu-Gi-Oh!</li>
-      <li class="onepiece">One Piece</li>
-      <li class="riftbound">Riftbound</li>
+      <li><button type="button" data-game="pokemon" aria-pressed="true">Pokémon</button></li>
+      <li><button type="button" data-game="magic" aria-pressed="false">Magic</button></li>
+      <li><button type="button" data-game="yugioh" aria-pressed="false">Yu-Gi-Oh!</button></li>
+      <li><button type="button" data-game="onepiece" aria-pressed="false">One Piece</button></li>
+      <li><button type="button" data-game="riftbound" aria-pressed="false">Riftbound</button></li>
     </ul>
   </section>
 
@@ -104,19 +118,5 @@
   </div>
 </footer>
 
-<script>
-  // Il video parte da solo, tranne per chi ha chiesto meno animazioni.
-  const video = document.getElementById('demo'), button = document.getElementById('pausa');
-  const update = () => {
-    button.querySelector('use').setAttribute('href', 'icone.svg#' + (video.paused ? 'play' : 'pausa'));
-    button.setAttribute('aria-label', video.paused ? 'Avvia il video' : 'Ferma il video');
-  };
-  const play = () => video.play().catch(() => {});
-  button.hidden = false;
-  button.addEventListener('click', () => video.paused ? play() : video.pause());
-  video.addEventListener('play', update);
-  video.addEventListener('pause', update);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
-</script>
 </body>
 </html>

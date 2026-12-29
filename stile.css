@@ -1,8 +1,19 @@
 @font-face { font-family: "Hanken Grotesk"; font-weight: 400; font-display: swap; src: url("fonts/hanken-400Regular.woff2") format("woff2"); }
 @font-face { font-family: "Hanken Grotesk"; font-weight: 600; font-display: swap; src: url("fonts/hanken-600SemiBold.woff2") format("woff2"); }
 
-/* Stessi colori del tema scuro dell'app (src/ui/kit.tsx). */
-:root { color-scheme: dark; --bg: #16181d; --soft: #262930; --text: #e4e6eb; --dim: #9da3af; --accent: #8caef2; --on-accent: #101b33; --panel: #263a66; --on-panel: #e6edfc; }
+/* Stessi colori dell'app (src/ui/palette.ts): tema scuro di base e un colore per gioco. */
+:root { color-scheme: dark; --bg: #16181d; --soft: #262930; --text: #e4e6eb; --dim: #9da3af; }
+[data-theme=light] { color-scheme: light; --bg: #f3f4f6; --soft: #e4e6eb; --text: #1c1f26; --dim: #575d69; }
+[data-game=pokemon] { --accent: #8caef2; --panel: #263a66; --on-panel: #e6edfc; }
+[data-game=magic] { --accent: #e59aae; --panel: #5a2436; --on-panel: #fbe8ed; }
+[data-game=yugioh] { --accent: #e0be68; --panel: #624c17; --on-panel: #faf0d8; }
+[data-game=onepiece] { --accent: #bba0ee; --panel: #423062; --on-panel: #f1eafc; }
+[data-game=riftbound] { --accent: #83c6a4; --panel: #1f4635; --on-panel: #e3f5ec; }
+[data-theme=light][data-game=pokemon], [data-theme=light] [data-game=pokemon] { --accent: #3560c4; --panel: #3560c4; --on-panel: #fff; }
+[data-theme=light][data-game=magic], [data-theme=light] [data-game=magic] { --accent: #8f3350; --panel: #8f3350; --on-panel: #fff; }
+[data-theme=light][data-game=yugioh], [data-theme=light] [data-game=yugioh] { --accent: #7e5d0a; --panel: #ddb145; --on-panel: #2b2005; }
+[data-theme=light][data-game=onepiece], [data-theme=light] [data-game=onepiece] { --accent: #7550b8; --panel: #7550b8; --on-panel: #fff; }
+[data-theme=light][data-game=riftbound], [data-theme=light] [data-game=riftbound] { --accent: #2b7657; --panel: #2b7657; --on-panel: #fff; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { background: var(--bg); color: var(--text); font: 400 18px/1.55 "Hanken Grotesk", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
@@ -19,7 +30,28 @@ img { display: block; max-width: 100%; height: auto; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; }
 .logo { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--text); font-weight: 600; text-decoration: none; }
 .logo img { width: 40px; border-radius: 10px; }
-.top > a:last-child { padding-block: 10px; }
+.legale { margin-left: auto; padding-block: 10px; }
+
+/* Selettori di tema e lingua: gli stessi dell'app (src/ui/Switches.tsx). */
+.scelte { display: flex; gap: 12px; }
+.scelta { position: relative; display: flex; padding: 4px; border-radius: 26px; background: var(--soft); }
+.scelta::before { content: ""; position: absolute; top: 4px; left: 4px; width: 48px; height: 44px; border-radius: 22px; background: var(--bg); transition: transform .26s cubic-bezier(.33, 1, .68, 1); }
+.scelta:has(:nth-child(2):is([aria-pressed=true], [aria-current]))::before { transform: translateX(48px); }
+.scelta:has(:nth-child(3)[aria-pressed=true])::before { transform: translateX(96px); }
+.scelta > * { position: relative; display: grid; place-items: center; width: 48px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: none; color: var(--dim); cursor: pointer; }
+.scelta .i { width: 22px; height: 22px; }
+.scelta .piena, .scelta [aria-pressed=true] .vuota { display: none; }
+.scelta [aria-pressed=true] .piena { display: inline; }
+.scelta [aria-pressed=true] { color: var(--accent); }
+.scelta img { width: 27px; border-radius: 4px; }
+.scelta a:not([aria-current]) img { opacity: .45; }
+html:not([data-theme]) .tema { display: none; }
+
+/* La pagina nuova si apre in un cerchio sopra quella vecchia (sito.js). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.fermo *, .fermo *::before { transition: none !important; }
+.compare { transition: opacity .5s ease-out, translate .5s cubic-bezier(.33, 1, .68, 1); }
+.attesa { opacity: 0; translate: 0 24px; }
 
 .i { flex: none; width: 1.5em; height: 1.5em; fill: currentColor; }
 
@@ -53,15 +85,13 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); 
 .filo::after { content: ""; position: absolute; top: -13px; left: 0; width: 20px; height: 28px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 0 4px var(--soft); animation: passa 2.4s ease-in-out infinite; }
 @keyframes passa { from { left: 0; opacity: 0; } 20%, 80% { opacity: 1; } to { left: calc(100% - 20px); opacity: 0; } }
 
-/* Un colore per gioco, come nell'app (src/ui/palette.ts). */
 .giochi { padding-top: 96px; }
 .giochi ul { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding: 0; list-style: none; }
-.giochi li { flex: 1 1 auto; padding: 28px 24px; border-radius: 20px; font-size: 1.25rem; font-weight: 600; text-align: center; white-space: nowrap; }
-.pokemon { background: #263a66; color: #e6edfc; }
-.magic { background: #5a2436; color: #fbe8ed; }
-.yugioh { background: #624c17; color: #faf0d8; }
-.onepiece { background: #423062; color: #f1eafc; }
-.riftbound { background: #1f4635; color: #e3f5ec; }
+.giochi li { flex: 1 1 auto; }
+.giochi p { margin-top: 12px; }
+.giochi button { width: 100%; padding: 28px 24px; border: 0; border-radius: 20px; background: var(--soft); color: var(--accent); font: inherit; font-size: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.giochi button[aria-pressed=true] { background: var(--panel); color: var(--on-panel); }
+html:not([data-theme]) .giochi p { display: none; }
 
 .funzioni { padding-block: 96px; }
 .funzioni ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; margin-top: 48px; padding: 0; list-style: none; }
@@ -75,6 +105,8 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); 
 
 .chi { display: grid; justify-items: center; gap: 32px; padding-block: 96px; text-align: center; }
 .chi img { width: min(520px, 100%); }
+/* Il logo ha scritte bianche: sul tema chiaro gli serve un fondo scuro. */
+[data-theme=light] .chi img { width: min(584px, 100%); padding: 24px 32px; border-radius: 20px; background: #16181d; }
 .chi p { display: flex; align-items: center; gap: 12px; color: var(--dim); }
 
 footer { padding-block: 32px 48px; color: var(--dim); font-size: 1rem; }
@@ -112,7 +144,9 @@ details[open] summary .i { transform: rotate(180deg); }
   .filo::after { left: -8.5px; animation-name: scende; }
   .giochi { padding-top: 64px; }
   .giochi ul { gap: 12px; margin-top: 28px; }
-  .giochi li { padding: 18px 20px; font-size: 1.125rem; }
+  .giochi button { padding: 18px 20px; font-size: 1.125rem; }
+  .top { flex-wrap: wrap; gap: 12px 16px; }
+  .scelte { flex-basis: 100%; justify-content: space-between; margin-left: 0; }
   .funzioni ul { grid-template-columns: 1fr 1fr; gap: 36px 24px; margin-top: 36px; }
   .funzioni h3 { font-size: 1.125rem; }
   .funzioni p { font-size: 1rem; }

@@ -6,7 +6,7 @@
 
 **Una foto e la carta è in vendita.**
 
-[Apri il sito](https://marcedon.github.io/card-seller-landing/) · [Note legali](https://marcedon.github.io/card-seller-landing/note-legali.html)
+[Apri il sito](https://marcedon.github.io/card-seller-landing/) · [English](https://marcedon.github.io/card-seller-landing/en.html) · [Note legali](https://marcedon.github.io/card-seller-landing/note-legali.html)
 
 <img src="video/card-seller.gif" alt="Una carta viene fotografata, salvata nell'album e messa in vendita sugli store" width="420">
 
@@ -18,10 +18,11 @@ Sito di presentazione e note legali di Card Seller, app per Android e iPhone in 
 
 | File | A cosa serve |
 | --- | --- |
-| `index.html` | Presentazione, con il video |
+| `index.html`, `en.html` | Presentazione in italiano e in inglese, con il video. Vanno aggiornate insieme |
 | `note-legali.html` | Termini, privacy e copyright. L'app apre `#termini`, `#privacy` e `#copyright`: non cambiare questi nomi |
 | `legal-notice.html` | Le stesse note in inglese. L'app apre `#terms`, `#privacy` e `#copyright` |
-| `stile.css` | Colori e carattere, uguali al tema scuro dell'app |
+| `stile.css` | Colori e carattere, uguali all'app: tema chiaro e scuro, un colore per gioco |
+| `sito.js` | Cambio di tema, lingua e colore, comparsa delle sezioni, video |
 | `icone.svg` | Icone Ionicons, le stesse dell'app |
 | `video/` | Video, immagine di anteprima e GIF per i README |
 

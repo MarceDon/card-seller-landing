@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-game="pokemon">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,11 +10,22 @@
 <link rel="preload" href="fonts/hanken-600SemiBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="it" href="note-legali.html">
 <link rel="stylesheet" href="stile.css">
+<script src="sito.js"></script>
 </head>
 <body>
 <header class="wrap top">
-  <a class="logo" href="./"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
-  <a href="note-legali.html" lang="it" hreflang="it">Italiano</a>
+  <a class="logo" href="en.html"><img src="img/icona.png" alt="" width="40" height="40">Card Seller</a>
+  <div class="scelte">
+    <div class="scelta tema" role="group" aria-label="Theme">
+      <button type="button" data-tema="light" aria-label="Light" title="Light" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#sole"/><use class="piena" href="icone.svg#sole-pieno"/></svg></button>
+      <button type="button" data-tema="dark" aria-label="Dark" title="Dark" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#luna"/><use class="piena" href="icone.svg#luna-piena"/></svg></button>
+      <button type="button" data-tema="system" aria-label="Same as device" title="Same as device" aria-pressed="false"><svg class="i" aria-hidden="true"><use class="vuota" href="icone.svg#telefono"/><use class="piena" href="icone.svg#telefono-pieno"/></svg></button>
+    </div>
+    <nav class="scelta lingua" aria-label="Language">
+      <a href="note-legali.html" lang="it" hreflang="it" title="Italiano"><img src="img/bandiera-it.png" alt="Italiano" width="27" height="18"></a>
+      <a href="legal-notice.html" lang="en" hreflang="en" title="English" aria-current="page"><img src="img/bandiera-en.png" alt="English" width="27" height="18"></a>
+    </nav>
+  </div>
 </header>
 
 <main class="wrap testo">
@@ -80,7 +91,7 @@
     <h3>Minors</h3>
     <p>The app is intended for people who can sell on the marketplaces, which normally require users to be of legal age.</p>
     <h3>This website</h3>
-    <p>This website uses no cookies, analytics or forms. It is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes.</p>
+    <p>This website uses no cookies, analytics or forms. The theme you choose is remembered only in your browser. It is hosted on GitHub Pages, which may log visitors' IP addresses for security purposes.</p>
     <h3>Contact</h3>
     <p>The contact for privacy matters is SecondiglianoWare. You can write to us at <a href="mailto:secondiglianoware@proton.me">secondiglianoware@proton.me</a>.</p>
     </details>
@@ -107,11 +118,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><a href="./">Card Seller</a><a href="./#chi-siamo">About us (Italian)</a><p>© 2026 SecondiglianoWare</p></div>
+  <div class="wrap"><a href="en.html">Card Seller</a><a href="en.html#about">About us</a><p>© 2026 SecondiglianoWare</p></div>
 </footer>
-<script>
-// Chi arriva dall'app trova già aperto il testo del documento scelto.
-if (location.hash) document.querySelector(location.hash + ' details')?.setAttribute('open', '');
-</script>
 </body>
 </html>
