@@ -12,7 +12,7 @@
 
 </div>
 
-Sito di presentazione e note legali di Card Seller, app Android in sviluppo per chi vende carte collezionabili.
+Sito di presentazione e note legali di Card Seller, app per Android e iPhone in sviluppo per chi vende carte collezionabili.
 
 ## Contenuto
 
@@ -39,4 +39,4 @@ GitHub Pages pubblica il ramo `main` a ogni push. Gli avvisi legali vanno tenuti
 
 © 2026 SecondiglianoWare, tutti i diritti riservati. Di terzi: carattere [Hanken Grotesk](fonts/OFL-HankenGrotesk.txt) (SIL Open Font) e icone [Ionicons](fonts/MIT-Ionicons.txt) (MIT). Le carte mostrate sono inventate.
 
-Progetto indipendente, non affiliato a Cardmarket, CardTrader, Nintendo o The Pokémon Company.
+Progetto indipendente, non affiliato a Cardmarket, a CardTrader, ai produttori dei giochi o ai titolari dei loro marchi.
